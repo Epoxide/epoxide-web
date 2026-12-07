@@ -16,8 +16,6 @@ jobs:
         with:
           fetch-depth: 0
       - uses: pnpm/setup@v3
-        with:
-          cache: true
       - name: Run linting
         run: pnpm lint
       - name: Validate current commit (last commit) with commitlint
@@ -32,8 +30,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3
-        with:
-          cache: true
       - name: Run type check
         run: pnpm check
   test:
@@ -48,8 +44,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3
-        with:
-          cache: true
       - name: Run tests
         id: test
         run: pnpm -r --workspace-concurrency=1 --no-bail --if-present test
